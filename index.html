@@ -414,6 +414,20 @@
       </div>
     </div>
 
+    <h2>راهنمای ویدیوها <small>ربات از روی موضوع سوال مخاطب، ویدیوی مرتبط شما را پیشنهاد می‌دهد</small></h2>
+    <div class="card">
+      <div class="row">
+        <label class="switch small"><input type="checkbox" id="videoGuideEnabled" onchange="document.getElementById('videoGuideBox').classList.toggle('hidden',!this.checked)"><span class="track"></span><span class="knob"></span></label>
+        <div style="flex:1">پیشنهاد ویدیو بر اساس سوال مخاطب
+        <div class="hint">وقتی هوش مصنوعی به یک دایرکت جواب می‌دهد، موضوع سوال را با فهرست زیر مقایسه می‌کند. اگر مرتبط بود، لینک همان ویدیو را می‌دهد و می‌گوید احتمالا موضوعش آنجا بررسی شده. فقط روی دایرکت‌هایی کار می‌کند که هوش مصنوعی جوابشان را می‌دهد: «پاسخ به دایرکت‌های بدون قانون» روشن باشد، یا قانونی با گزینه «هوش مصنوعی پاسخ بنویسد».</div></div>
+      </div>
+      <div id="videoGuideBox" class="hidden">
+        <label class="f">فهرست موضوع و لینک — هر ویدیو یک خط</label>
+        <textarea id="videoGuide" rows="9" dir="auto" placeholder="ویتامین C و سرم‌های روشن‌کننده — https://youtu.be/xxxx&#10;ضدآفتاب، SPF و PA، انتخاب و مصرف — https://youtu.be/yyyy&#10;لایه‌برداری AHA و BHA، تفاوت و برنامه استفاده — https://youtu.be/zzzz&#10;رتینول برای مبتدی‌ها — https://www.instagram.com/reel/AAAA/"></textarea>
+        <div class="hint">بعد از هر لینک، چند کلمه درباره‌ی موضوعش بنویسید؛ هرچه موضوع دقیق‌تر توضیح داده شود، ربات بهتر تشخیص می‌دهد. لینک اینستاگرام هم قبول است. ربات فقط از همین لینک‌ها استفاده می‌کند و خودش لینک نمی‌سازد.</div>
+      </div>
+    </div>
+
     <h2>شخصیت و دانش <small>ربات شما چه کسی است و چه می‌داند</small></h2>
     <div class="card">
       <div class="row">
@@ -888,6 +902,9 @@ async function loadSettings(){
   document.getElementById('cDelayMin').value=data.comment_delay_min??0;
   document.getElementById('cDelayMax').value=data.comment_delay_max??0;
   document.getElementById('hourlyCap').value=data.hourly_cap??150;
+  document.getElementById('videoGuideEnabled').checked=data.video_guide_enabled??false;
+  document.getElementById('videoGuide').value=data.video_guide||'';
+  document.getElementById('videoGuideBox').classList.toggle('hidden',!(data.video_guide_enabled??false));
   document.getElementById('likeDm').checked=data.like_dm_enabled??false;
   document.getElementById('likeReactionBox').classList.toggle('hidden',!(data.like_dm_enabled??false));
   document.getElementById('likeReaction').value=data.like_dm_reaction||'love';
@@ -940,6 +957,8 @@ async function saveBrain(){
     reply_delay_min:clamp('delayMin'), reply_delay_max:clamp('delayMax'),
     comment_delay_min:clamp('cDelayMin'), comment_delay_max:clamp('cDelayMax'),
     hourly_cap:Math.max(10,num('hourlyCap',150)),
+    video_guide_enabled:document.getElementById('videoGuideEnabled').checked,
+    video_guide:document.getElementById('videoGuide').value,
     like_dm_enabled:document.getElementById('likeDm').checked,
     like_dm_reaction:document.getElementById('likeReaction').value,
     like_delay_min:Math.max(0,Math.min(120,parseInt(document.getElementById('likeDelayMin').value)||0)),
